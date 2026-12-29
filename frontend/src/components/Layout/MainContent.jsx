@@ -1,4 +1,4 @@
-import { useData } from '../../context/DataContext';
+import { useData } from '../../context/useData';
 import MetricsDashboard from '../Statistics/MetricsDashboard';
 import VisualizationCanvas from '../Visualization/VisualizationCanvas';
 import DataTable from '../Visualization/DataTable';
