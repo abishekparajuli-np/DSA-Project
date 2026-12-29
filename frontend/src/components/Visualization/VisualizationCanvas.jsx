@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { useData } from '../../context/DataContext';
+import { useRef } from 'react';
+import { useData } from '../../context/useData';
 import SortAnimator from './SortAnimator';
 import SearchAnimator from './SearchAnimator';
 import GraphVisualizer from './GraphVisualizer';
@@ -8,9 +8,8 @@ import ArrayVisualizer from './ArrayVisualizer';
 import { Palette } from 'lucide-react';
 
 const VisualizationCanvas = () => {
-  const { visualizationData, algorithmResult, isAnimating } = useData();
+  const { visualizationData, algorithmResult } = useData();
   const canvasRef = useRef(null);
-  const [currentStep, setCurrentStep] = useState(0);
 
   const getVisualizationType = () => {
     if (algorithmResult) {

@@ -2,6 +2,12 @@
 
 A comprehensive **Mini Data Analysis Engine** with **Live Algorithm Visualization** built using **React** (frontend) and **Flask** (backend). This project combines data structures, algorithms, and real-time visualizations to explore and analyze datasets interactively.
 
+## Deploy to the internet
+
+This repository includes a production Docker image and a Render Blueprint (`render.yaml`). Push the project to a GitHub repository, create a new Blueprint in Render, and select that repository; Render builds the frontend and runs the API and app together at one public HTTPS URL. The Blueprint creates a free web service and generates a private `SECRET_KEY` automatically. The same image can be deployed on another Docker-compatible host that provides `PORT`, `APP_ENV=production`, and a private `SECRET_KEY`.
+
+Uploaded datasets are isolated by browser session, held in memory, and discarded after two hours or a restart. This starter deployment intentionally runs one app worker and one instance; it is not suitable for persistent uploads, multi-instance scaling, or sensitive datasets without adding durable storage, shared session state, authentication, and operational monitoring. Uploads are limited to 5 MB, 5,000 rows, and 50 columns.
+
 ## 🎯 Project Overview
 
 **Data Insights Explorer** allows users to:

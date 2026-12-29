@@ -1,15 +1,7 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { dataAPI } from '../services/api';
 
-const DataContext = createContext();
-
-export const useData = () => {
-  const context = useContext(DataContext);
-  if (!context) {
-    throw new Error('useData must be used within DataProvider');
-  }
-  return context;
-};
+import { DataContext } from './DataContext';
 
 export const DataProvider = ({ children }) => {
   const [data, setData] = useState([]);
