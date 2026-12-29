@@ -1,49 +1,45 @@
 import { useEffect, useState } from 'react';
-import { useData } from '../../context/DataContext';
+import { useData } from '../../context/useData';
 
 const SortAnimator = ({ result }) => {
   const { isAnimating, stopAnimation } = useData();
-  const [currentStep, setCurrentStep] = useState(0);
-  const [displayArray, setDisplayArray] = useState([]);
-  const [highlightIndices, setHighlightIndices] = useState([]);
-  const [compareIndices, setCompareIndices] = useState([]);
-
-  useEffect(() => {
-    if (!result || !result.steps) return;
-    setCurrentStep(0);
-    setHighlightIndices([]);
-    setCompareIndices([]);
-    const firstStep = result.steps[0];
-    if (firstStep) setDisplayArray(firstStep.array || []);
-  }, [result]);
+  const [state, setState] = useState({ result: null, step: 0, array: [], highlight: [], compare: [] });
+  const initialStep = result?.steps?.[0];
+  const currentState = state.result === result
+    ? state
+    : { result, step: 0, array: initialStep?.array || [], highlight: [], compare: [] };
+  const { step: currentStep, array: displayArray, highlight: highlightIndices, compare: compareIndices } = currentState;
 
   useEffect(() => {
     if (!isAnimating || !result?.steps) return;
 
     const timer = setInterval(() => {
-      setCurrentStep((prev) => {
-        if (prev >= result.steps.length - 1) {
+      setState((previous) => {
+        const current = previous.result === result
+          ? previous
+          : { result, step: 0, array: result.steps[0]?.array || [], highlight: [], compare: [] };
+        if (current.step >= result.steps.length - 1) {
           stopAnimation();
-          return prev;
+          return current;
         }
-        const nextStep = prev + 1;
-        const step = result.steps[nextStep];
-        if (step.array) setDisplayArray(step.array);
-
-        if (step.type === 'compare') {
-          setCompareIndices(step.indices || []);
-          setHighlightIndices([]);
-        } else if (['swap', 'heapify', 'extract', 'merge'].includes(step.type)) {
-          setHighlightIndices(step.indices || []);
-          setCompareIndices([]);
-        } else if (step.type === 'pivot') {
-          setHighlightIndices([step.index]);
-          setCompareIndices([]);
-        } else {
-          setHighlightIndices([]);
-          setCompareIndices([]);
+        const nextStep = current.step + 1;
+        const next = result.steps[nextStep];
+        let highlight = [];
+        let compare = [];
+        if (next.type === 'compare') {
+          compare = next.indices || [];
+        } else if (['swap', 'heapify', 'extract', 'merge'].includes(next.type)) {
+          highlight = next.indices || [];
+        } else if (next.type === 'pivot') {
+          highlight = [next.index];
         }
-        return nextStep;
+        return {
+          result,
+          step: nextStep,
+          array: next.array || current.array,
+          highlight,
+          compare,
+        };
       });
     }, 100);
 

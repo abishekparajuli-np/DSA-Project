@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
-import { useData } from '../../context/DataContext';
+import { useData } from '../../context/useData';
 
 const SearchAnimator = ({ result }) => {
   const { isAnimating, data } = useData();
-  const [currentStep, setCurrentStep] = useState(0);
-
-  useEffect(() => {
-    if (!result || !result.steps) return;
-    setCurrentStep(0);
-  }, [result]);
+  const [stepState, setStepState] = useState({ result: null, step: 0 });
+  const currentStep = stepState.result === result ? stepState.step : 0;
 
   useEffect(() => {
     if (!isAnimating || !result?.steps) return;
     const timer = setInterval(() => {
-      setCurrentStep((prev) => {
-        if (prev >= result.steps.length - 1) return prev;
-        return prev + 1;
+      setStepState((previous) => {
+        const previousStep = previous.result === result ? previous.step : 0;
+        if (previous.result === result && previousStep >= result.steps.length - 1) {
+          return previous;
+        }
+        return {
+          result,
+          step: Math.min(previousStep + 1, result.steps.length - 1),
+        };
       });
     }, 100);
     return () => clearInterval(timer);
