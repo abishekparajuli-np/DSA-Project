@@ -1,8 +1,7 @@
-import { useState } from 'react';
 import Header from './components/Layout/Header';
 import Sidebar from './components/Layout/Sidebar';
 import MainContent from './components/Layout/MainContent';
-import { DataProvider } from './context/DataContext';
+import { DataProvider } from './context/DataProvider';
 
 function App() {
   return (
