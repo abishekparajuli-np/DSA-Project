@@ -1,4 +1,4 @@
-import { useData } from '../../context/DataContext';
+import { useData } from '../../context/useData';
 
 const DataTable = () => {
   const { data, columns } = useData();
